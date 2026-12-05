@@ -121,13 +121,15 @@ function cailianpress () {
             // 显示红色边框和蓝色边框，测试页面dom结构没有改变
             // div.content-left .telegraph-content-left +div
             let $elm = $(".f-l.w-894 > div:nth-child(2)").css({border: 'solid 1px red'});
-            let selector = '>div:first-child >div:first-child >div:first-child  >div:first-child  >div:first-child'; // 每次dom有变化，就要查找第一个变化的子元素
+            let selector = '>div:first-child >div:first-child >div:first-child  >div:first-child'; // 每次dom有变化，就要查找第一个变化的子元素
             let $child = $elm.find(selector).css({border: 'solid 1px blue'});
 
             setTimeout(function () {
+                
+                console.log($child);
                 $child.css({border: 'none'});
                 notify($child.text());  // 测试用
-            }, 9 * 1000);
+            }, 19 * 1000);
 
             let oldText = '';
 
