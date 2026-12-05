@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "jHandy",
   "description": "自用工具集合",
-  "version": "1.2.49",
+  "version": "1.2.51",
   "author": "Julienedies",
 
   "icons": {
@@ -286,6 +286,16 @@
         "dist/content_scripts/js/on-select.js",
         "dist/content_scripts/js/10jqka.js"
       ]
+    },
+    {
+      "matches": [
+        "https://www.xueqiu.com/*"
+      ],
+      "js": [
+        "dist/content_scripts/js/__unblock-copy.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
     }
   ],
 
