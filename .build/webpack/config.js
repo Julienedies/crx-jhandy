@@ -10,8 +10,6 @@ const webpack = require('webpack')
 const MiniCssExtractPlugin = require("mini-css-extract-plugin")
 const VueLoaderPlugin = require('vue-loader/lib/plugin')
 const HtmlPlugin = require('html-webpack-plugin')
-const CleanPlugin = require('clean-webpack-plugin')
-const ManifestPlugin = require('webpack-manifest-plugin')
 const FileManagerPlugin = require('filemanager-webpack-plugin');
 
 //////////////////////////////////////////////////////////////////////////
@@ -69,9 +67,6 @@ const plugins = [
     new webpack.DefinePlugin({}),
     //new webpack.NoEmitOnErrorsPlugin(),
     new VueLoaderPlugin(),
-    // new CleanPlugin(['dist'], {
-    //     root: projectRoot
-    // }),
     new FileManagerPlugin({
         onEnd: [
             {
@@ -95,7 +90,7 @@ const devServerPort = 9084
 if (isPro) {
 
     plugins.push(new MiniCssExtractPlugin({
-        filename: "css/[name]_[hash].css",
+        filename: "css/[name]_[contenthash].css",
         chunkFilename: "[name]_[id].css"
     }))
 
@@ -114,13 +109,19 @@ if (isPro) {
     }
 
     devServer = {
-        publicPath: publicPath,
-        contentBase: outputPath,
+        devMiddleware: {
+            publicPath: publicPath,
+            writeToDisk: true
+        },
+        static: {
+            directory: outputPath
+        },
         port: devServerPort,
-        writeToDisk: true,
-        quiet: false,
+        client: {
+            logging: 'none'
+        },
         hot: true,
-        disableHostCheck: true
+        allowedHosts: 'all'
     }
 
     // hmr  暂时取消，对content_scripts js 不需要hmr

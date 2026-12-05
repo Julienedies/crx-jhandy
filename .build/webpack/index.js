@@ -50,15 +50,9 @@ module.exports = {
                 ]
             },
             {
-                test: /\.html$/,
-                use: [{
-                    loader: 'html-loader',
-                    options: {
-                        interpolate: true,
-                        attrs: ['img:src', 'img:data-src', 'audio:src', 'link:href']
-                    }
-                },
-                ]
+                test: /content_scripts[\\/].*\.html$/,
+                exclude: /node_modules/,
+                type: 'asset/source'
             },
             {
                 test: /\.(png|jpg|gif)$/,
@@ -68,7 +62,8 @@ module.exports = {
                         options: {
                             name: '[hash].[ext]',
                             outputPath: './img',
-                            publicPath: config.publicPath + 'img/'
+                            publicPath: config.publicPath + 'img/',
+                            esModule: false
                         }
                     }
                 ]
@@ -81,7 +76,8 @@ module.exports = {
                         options: {
                             name: '[name].[ext]',
                             outputPath: './font',
-                            publicPath: config.publicPath + 'font/'
+                            publicPath: config.publicPath + 'font/',
+                            esModule: false
                         }
                     }
                 ]
@@ -96,7 +92,8 @@ module.exports = {
                         options: {
                             name: '[path][name].css',
                             outputPath: '',
-                            publicPath: config.publicPath
+                            publicPath: config.publicPath,
+                            esModule: false
                         }
                     },
                     {loader: "extract-loader"},
@@ -104,12 +101,15 @@ module.exports = {
                         loader: 'css-loader',
                         options: {
                             url: true,
+                            esModule: false
                         }
                     },
                     {
                         loader: 'sass-loader',
                         options: {
-                            includePaths: config.nodeSassIncludePaths || ['']
+                            sassOptions: {
+                                includePaths: config.nodeSassIncludePaths || ['']
+                            }
                         }
                     }
                 ]
@@ -126,7 +126,9 @@ module.exports = {
                     {
                         loader: 'sass-loader',
                         options: {
-                            includePaths: config.nodeSassIncludePaths || ['']
+                            sassOptions: {
+                                includePaths: config.nodeSassIncludePaths || ['']
+                            }
                         }
                     }
                 ]
