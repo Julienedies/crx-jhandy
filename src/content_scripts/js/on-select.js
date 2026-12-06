@@ -187,6 +187,18 @@ const contextMenu = {
             $('body,html').scrollTop(0); //animate({scrollTop:0},100);
         });
 
+        // AI 问答: 把选中的文本带到对应 AI 网页 (deepseek / 豆包 / 千问)
+        // 文本经 storage 中转, 由 content_scripts/js/ai-ask.js 填入输入框
+        $elm.on('click', '[data-ai-url]', function (e) {
+            let url = this.dataset.aiUrl;
+            let text = that.query || QUERY;
+            if (!url || !text) return;
+            chrome_storage.set('ai_ask', { text: text, ts: Date.now(), host: new URL(url).host });
+            // 必须同步打开, 放进 storage 回调里会脱离用户手势, 可能被弹窗拦截
+            // _blank: 始终新开标签页, 不复用已打开的 AI 页面
+            window.open(url, '_blank');
+        });
+
         //
         $elm.on('click', (e) => {
             setTimeout(() => {
