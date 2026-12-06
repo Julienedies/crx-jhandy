@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "jHandy",
   "description": "自用工具集合",
-  "version": "1.2.51",
+  "version": "1.2.53",
   "author": "Julienedies",
 
   "icons": {
@@ -296,6 +296,16 @@
       ],
       "run_at": "document_start",
       "all_frames": true
+    },
+    {
+      "matches": [
+        "https://chat.deepseek.com/*",
+        "https://*.doubao.com/*",
+        "https://*.qianwen.com/*"
+      ],
+      "js": [
+        "dist/content_scripts/js/ai-ask.js"
+      ]
     }
   ],
 
